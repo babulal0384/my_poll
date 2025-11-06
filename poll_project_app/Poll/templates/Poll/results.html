@@ -1,0 +1,36 @@
+<!-- Poll/templates/Poll/results.html -->
+{% extends "Poll/base.html" %}
+
+{% block title %}Poll Results{% endblock %}
+
+{% block main %}
+<div class="container mt-4">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">{{ poll.question }}</h3>
+        </div>
+
+        <div class="panel-body">
+            <ul class="list-group">
+                <li class="list-group-item">
+                    {{ poll.option_one }} — <strong>{{ poll.option_one_count }}</strong> votes
+                </li>
+                <li class="list-group-item">
+                    {{ poll.option_two }} — <strong>{{ poll.option_two_count }}</strong> votes
+                </li>
+                <li class="list-group-item">
+                    {{ poll.option_three }} — <strong>{{ poll.option_three_count }}</strong> votes
+                </li>
+            </ul>
+        </div>
+
+        <div class="panel-footer">
+            Total Votes — <strong>{{ poll.total_votes }}</strong>
+            
+        </div>
+    </div>
+
+    <br />
+    <a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+</div>
+{% endblock %}
